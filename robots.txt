@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://swiftdochub.nusrat-pbc.workers.dev/sitemap.xml
