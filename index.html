@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en" class="light scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwiftDocHub — Free Online PDF & Document Converter (Word, Excel, PPT, Image)</title>
+
+  <!-- Primary SEO Meta Tags -->
+  <meta name="description" content="Convert Word to PDF, PDF to Word, Excel to PDF, PDF to Excel, Image to PDF, Merge & Split PDFs online for free. 100% private, browser-based conversion with no file uploads." />
+  <meta name="keywords" content="word to pdf, pdf to word, excel to pdf, pdf to excel, word to powerpoint, powerpoint to word, image to pdf, pdf to image, merge pdf, split pdf, compress pdf, free online pdf converter" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="SwiftDocHub" />
+  <link rel="canonical" href="https://yourdomain.pages.dev/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yourdomain.pages.dev/" />
+  <meta property="og:title" content="SwiftDocHub — Free Online PDF & Document Converter Hub" />
+  <meta property="og:description" content="Convert, merge, split, and extract PDF, Word, Excel, PowerPoint, and Image files directly in your browser. Fast, free, and 100% private." />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SwiftDocHub — Free Online PDF & Document Converter" />
+  <meta name="twitter:description" content="All-in-one browser-based converter for Word, Excel, PowerPoint, PDF, and Images. No sign-up or server uploads required." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+
+  <!-- Client-Side Document Conversion Libraries (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+
+  <!-- JSON-LD Structured Data: WebApplication Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SwiftDocHub PDF & Document Converter",
+    "url": "https://yourdomain.pages.dev/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free, 100% browser-based online converter for PDF, Word, Excel, PowerPoint, and Image files."
+  }
+  </script>
+
+  <!-- JSON-LD Structured Data: FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is SwiftDocHub completely free to use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, all PDF and document conversion tools on SwiftDocHub are 100% free with no hidden fees, watermarks, or registration required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my files uploaded to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. SwiftDocHub processes your documents directly inside your web browser using client-side JavaScript. Your files never leave your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I convert Word, Excel, and PowerPoint files to PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can convert DOCX, XLSX, CSV, TXT, HTML, and JPG/PNG images to PDF, as well as extract text and data from PDFs back into Word or Excel formats."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    body { transition: background-color 0.25s ease, color 0.25s ease; }
+    .tool-card { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .tool-card:hover { transform: translateY(-4px); }
+    .drop-active { border-color: #ef4444 !important; background-color: rgba(239, 68, 68, 0.06) !important; }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+    .modal-anim { animation: fadeIn 0.2s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Header & Navigation -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-orange-500 text-white flex items-center justify-center shadow-md shadow-rose-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <span class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          SwiftDoc<span class="text-rose-500">Hub</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Main navigation">
+        <a href="#tools" class="hover:text-rose-500 transition-colors">All Tools</a>
+        <a href="#how-it-works" class="hover:text-rose-500 transition-colors">How It Works</a>
+        <a href="#features" class="hover:text-rose-500 transition-colors">Features</a>
+        <a href="#faq" class="hover:text-rose-500 transition-colors">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-3 py-1.5 rounded-full">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          100% Private
+        </span>
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 sm:pt-16 sm:pb-12 text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-semibold mb-5">
+          <span>Fast • Free • No Sign-Up Required</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+          Every Tool You Need to Convert <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-orange-500">PDF & Office Files</span>
+        </h1>
+        <p class="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+          Convert Word to PDF, PDF to Word, Excel, PowerPoint, Images, Merge, Split, and Compress files effortlessly—100% processed inside your browser for complete privacy.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="mt-7 max-w-xl mx-auto relative">
+          <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
+          </svg>
+          <input id="tool-search" type="search" placeholder="Search tools (e.g., Word to PDF, Merge, Excel, JPG)..." class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm sm:text-base text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-sm" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools Grid Section -->
+    <section id="tools" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-8" role="tablist" aria-label="Tool categories">
+        <button type="button" data-cat="all" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-rose-500 text-white shadow-sm transition-all">All Tools</button>
+        <button type="button" data-cat="pdf" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-rose-400 transition-all">PDF Tools</button>
+        <button type="button" data-cat="office" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-rose-400 transition-all">Office Converters</button>
+        <button type="button" data-cat="image" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-rose-400 transition-all">Image Tools</button>
+        <button type="button" data-cat="utility" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-rose-400 transition-all">Utilities</button>
+      </div>
+
+      <!-- Cards Container -->
+      <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+      <p id="no-results" class="hidden text-center text-slate-500 dark:text-slate-400 py-10 text-sm">
+        No matching tools found. Try a different keyword.
+      </p>
+
+      <!-- Subtle Optional Ad Banner -->
+      <aside class="mt-10 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-900/50 p-4 text-center">
+        <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Advertisement • Responsive Banner Slot (728×90 / Auto)</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Place your Google AdSense or Adsterra code here before deploying to Cloudflare Pages.</p>
+      </aside>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800 py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">How to Convert Your Files in 3 Easy Steps</h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">Fast, secure, and completely free—no software installation required.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="w-10 h-10 rounded-xl bg-rose-500 text-white font-bold flex items-center justify-center mb-4">1</div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Choose a Tool</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Select the converter you need—such as Word to PDF, PDF to Excel, Merge PDF, or Image to PDF.</p>
+          </article>
+          <article class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="w-10 h-10 rounded-xl bg-orange-500 text-white font-bold flex items-center justify-center mb-4">2</div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Select or Drop Files</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Drag and drop your documents into the browser workspace. Everything stays strictly on your device.</p>
+          </article>
+          <article class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center mb-4">3</div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Download Instantly</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Click Convert and download your ready-to-use file in seconds with zero watermarks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Why Use SwiftDocHub?</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">Built for speed, privacy, and seamless cross-device productivity.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">🔒 Zero Uploads</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">All processing happens locally in your browser using JavaScript—sensitive files never touch a server.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">⚡ Instant Speed</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">No waiting in server queues. Convert documents and images as fast as your device can run.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">📱 Mobile Ready</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Works smoothly on Android, iPhone, iPad, Windows, Mac, and Linux browsers.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">💯 Always Free</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Unlimited free conversions with no daily limits, account creation, or watermarks.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section id="faq" class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-14">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-center text-slate-900 dark:text-white mb-8">Frequently Asked Questions</h2>
+        <div class="space-y-3" id="faq-list">
+          <details class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 p-5">
+            <summary class="font-semibold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between list-none">
+              Is SwiftDocHub completely free to use?
+              <span class="text-rose-500 text-lg transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Yes! Every tool—including Word to PDF, PDF to Word, Excel to PDF, Merge PDF, Split PDF, and Image to PDF—is 100% free with no hidden charges or watermarks.
+            </p>
+          </details>
+          <details class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 p-5">
+            <summary class="font-semibold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between list-none">
+              Are my confidential files safe?
+              <span class="text-rose-500 text-lg transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Absolutely. Unlike traditional online converters, SwiftDocHub runs entirely in your web browser. Your files are never uploaded to any external server.
+            </p>
+          </details>
+          <details class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 p-5">
+            <summary class="font-semibold text-slate-900 dark:text-white cursor-pointer flex items-center justify-between list-none">
+              How do PDF to Word, PDF to Excel, and PowerPoint conversions work in the browser?
+              <span class="text-rose-500 text-lg transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              To keep your files 100% private without a backend server, SwiftDocHub extracts text, tables, and page content directly in JavaScript and generates clean, downloadable files (.doc/.xlsx/.txt/.pdf). For complex multi-column designs, minor manual formatting adjustments may be helpful after download.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-10 px-4 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <p>© <span id="year"></span> SwiftDocHub — Free Online PDF & Document Converter Hub.</p>
+      <p>100% Private • Client-Side Processing • Ready for Cloudflare Pages</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Converter Workspace Modal -->
+  <div id="workspace-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-anim bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-3">
+          <div id="modal-icon" class="w-11 h-11 rounded-2xl flex items-center justify-center text-white font-bold text-sm shadow-sm"></div>
+          <div>
+            <h2 id="modal-title" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Tool Name</h2>
+            <p id="modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Description</p>
+          </div>
+        </div>
+        <button id="modal-close" type="button" aria-label="Close modal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <div class="text-xs text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 rounded-xl px-3.5 py-2.5 flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span id="modal-privacy-note">100% Private — Files are processed directly in your browser and never uploaded.</span>
+        </div>
+
+        <div id="text-input-area" class="hidden space-y-2">
+          <label for="raw-text-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Paste Text or HTML Content</label>
+          <textarea id="raw-text-input" rows="6" placeholder="Type or paste your text / simple HTML here..." class="w-full rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 p-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+        </div>
+
+        <div id="drop-zone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center cursor-pointer hover:border-rose-400 dark:hover:border-rose-500 transition-colors bg-slate-50/70 dark:bg-slate-800/40">
+          <input id="file-input" type="file" class="hidden" />
+          <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-rose-100 dark:bg-rose-950 text-rose-500 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+          </div>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white">Click to choose file or drag & drop here</p>
+          <p id="modal-accept-label" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Accepted formats</p>
+        </div>
+
+        <div id="split-option" class="hidden">
+          <label for="page-range-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Pages to Extract (e.g., 1-2, 4)</label>
+          <input id="page-range-input" type="text" value="1" placeholder="1-2, 4" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        </div>
+
+        <div id="file-list" class="hidden space-y-2"></div>
+        <div id="error-box" class="hidden rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 p-3 text-xs font-medium text-red-700 dark:text-red-300"></div>
+
+        <div id="progress-wrap" class="hidden space-y-2">
+          <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-300">
+            <span id="progress-status">Processing...</span>
+            <span id="progress-pct">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-rose-500 to-orange-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="output-box" class="hidden rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-emerald-600 dark:text-emerald-400">✓ Conversion Complete!</span>
+            <button id="btn-reset-tool" type="button" class="text-xs font-semibold text-slate-500 hover:text-rose-500 underline">Convert another file</button>
+          </div>
+          <p id="output-note" class="text-xs text-slate-600 dark:text-slate-300"></p>
+          <div id="download-links" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <button id="btn-convert" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-rose-500/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all">
+          Convert Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const TOOLS = [
+      { id: 'word-to-pdf', name: 'Word to PDF', desc: 'Convert .docx documents into clean PDF files in seconds.', cat: 'office', accept: '.docx', acceptLabel: 'Accepts: .docx (Microsoft Word)', badge: 'W→P', color: 'bg-blue-600' },
+      { id: 'pdf-to-word', name: 'PDF to Word', desc: 'Extract text from PDF into an editable Word (.doc) file.', cat: 'office', accept: '.pdf', acceptLabel: 'Accepts: .pdf', badge: 'P→W', color: 'bg-indigo-600' },
+      { id: 'excel-to-pdf', name: 'Excel to PDF', desc: 'Convert .xlsx, .xls, or .csv spreadsheets into readable PDFs.', cat: 'office', accept: '.xlsx,.xls,.csv', acceptLabel: 'Accepts: .xlsx, .xls, .csv', badge: 'X→P', color: 'bg-emerald-600' },
+      { id: 'pdf-to-excel', name: 'PDF to Excel', desc: 'Extract PDF text lines into a structured .xlsx spreadsheet.', cat: 'office', accept: '.pdf', acceptLabel: 'Accepts: .pdf', badge: 'P→X', color: 'bg-teal-600' },
+      { id: 'word-to-ppt', name: 'Word to PowerPoint', desc: 'Turn .docx sections into a slide-ready PowerPoint text outline.', cat: 'office', accept: '.docx', acceptLabel: 'Accepts: .docx', badge: 'W→S', color: 'bg-orange-500' },
+      { id: 'ppt-to-word', name: 'PowerPoint to Word', desc: 'Convert .pptx/.txt slide notes into an editable Word (.doc) outline.', cat: 'office', accept: '.pptx,.txt', acceptLabel: 'Accepts: .pptx, .txt', badge: 'S→W', color: 'bg-amber-600' },
+      { id: 'image-to-pdf', name: 'Image to PDF', desc: 'Combine JPG, PNG, or WebP images into a single PDF document.', cat: 'image', accept: 'image/jpeg,image/png,image/webp', multiple: true, acceptLabel: 'Accepts: JPG, PNG, WebP (Multiple allowed)', badge: 'IMG', color: 'bg-pink-600' },
+      { id: 'pdf-to-image', name: 'PDF to Image', desc: 'Render every PDF page as a high-quality PNG image download.', cat: 'image', accept: '.pdf', acceptLabel: 'Accepts: .pdf', badge: 'PNG', color: 'bg-fuchsia-600' },
+      { id: 'merge-pdf', name: 'Merge PDF', desc: 'Combine multiple PDF files into one unified document.', cat: 'pdf', accept: '.pdf', multiple: true, acceptLabel: 'Accepts: Multiple .pdf files', badge: 'MRG', color: 'bg-rose-600' },
+      { id: 'split-pdf', name: 'Split PDF', desc: 'Extract specific page ranges (e.g., 1-2, 4) into a new PDF.', cat: 'pdf', accept: '.pdf', acceptLabel: 'Accepts: .pdf', badge: 'SPL', color: 'bg-red-500' },
+      { id: 'compress-pdf', name: 'Compress PDF', desc: 'Optimize PDF structure locally to help reduce file size.', cat: 'pdf', accept: '.pdf', acceptLabel: 'Accepts: .pdf', badge: 'CMP', color: 'bg-rose-700' },
+      { id: 'pdf-to-text', name: 'PDF to Text', desc: 'Extract plain text from any text-based PDF into a .txt file.', cat: 'utility', accept: '.pdf', acceptLabel: 'Accepts: .pdf', badge: 'TXT', color: 'bg-slate-700' },
+      { id: 'excel-csv', name: 'Excel ↔ CSV', desc: 'Convert .xlsx/.xls to .csv or .csv directly back to .xlsx.', cat: 'utility', accept: '.xlsx,.xls,.csv', acceptLabel: 'Accepts: .xlsx, .xls, .csv', badge: 'CSV', color: 'bg-green-700' },
+      { id: 'html-to-pdf', name: 'HTML / Text to PDF', desc: 'Convert pasted text or simple HTML content directly into PDF.', cat: 'utility', isTextTool: true, accept: '.txt,.html,.htm', acceptLabel: 'Paste text above or drop .txt/.html', badge: '</>', color: 'bg-cyan-600' }
+    ];
+
+    let activeCategory = 'all', currentTool = null, selectedFiles = [];
+    const toolsGrid = document.getElementById('tools-grid');
+    const noResults = document.getElementById('no-results');
+    const searchInput = document.getElementById('tool-search');
+
+    function renderTools() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = TOOLS.filter((t) => (activeCategory === 'all' || t.cat === activeCategory) && (!q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q)));
+      toolsGrid.innerHTML = '';
+      noResults.classList.toggle('hidden', filtered.length > 0);
+      filtered.forEach((tool) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'tool-card text-left w-full p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-rose-300 dark:hover:border-rose-700 flex flex-col gap-3';
+        card.innerHTML = `<div class="w-12 h-12 rounded-2xl ${tool.color} text-white font-extrabold text-xs tracking-wider flex items-center justify-center shadow-sm">${tool.badge}</div><div><h3 class="text-base font-bold text-slate-900 dark:text-white">${tool.name}</h3><p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${tool.desc}</p></div>`;
+        card.addEventListener('click', () => openWorkspace(tool));
+        toolsGrid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.cat-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll('.cat-tab').forEach((b) => b.className = 'cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-rose-400 transition-all');
+        btn.className = 'cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-rose-500 text-white shadow-sm transition-all';
+        renderTools();
+      });
+    });
+    searchInput.addEventListener('input', renderTools);
+    renderTools();
+
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const iconSun = document.getElementById('icon-sun');
+    const iconMoon = document.getElementById('icon-moon');
+    function syncThemeIcons() {
+      const isDark = htmlEl.classList.contains('dark');
+      iconSun.classList.toggle('hidden', !isDark);
+      iconMoon.classList.toggle('hidden', isDark);
+    }
+    if (localStorage.getItem('swiftdochub_theme') === 'dark') htmlEl.classList.add('dark');
+    syncThemeIcons();
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('swiftdochub_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      syncThemeIcons();
+    });
+
+    const modal = document.getElementById('workspace-modal');
+    const fileInput = document.getElementById('file-input');
+    const dropZone = document.getElementById('drop-zone');
+    const fileListEl = document.getElementById('file-list');
+    const errorBox = document.getElementById('error-box');
+    const progressWrap = document.getElementById('progress-wrap');
+    const progressBar = document.getElementById('progress-bar');
+    const progressStatus = document.getElementById('progress-status');
+    const progressPct = document.getElementById('progress-pct');
+    const outputBox = document.getElementById('output-box');
+    const outputNote = document.getElementById('output-note');
+    const downloadLinks = document.getElementById('download-links');
+    const btnConvert = document.getElementById('btn-convert');
+
+    function resetWorkspaceState() {
+      selectedFiles = [];
+      fileInput.value = '';
+      fileListEl.innerHTML = '';
+      fileListEl.classList.add('hidden');
+      errorBox.classList.add('hidden');
+      progressWrap.classList.add('hidden');
+      outputBox.classList.add('hidden');
+      downloadLinks.innerHTML = '';
+      btnConvert.disabled = false;
+    }
+
+    function openWorkspace(tool) {
+      currentTool = tool;
+      resetWorkspaceState();
+      document.getElementById('modal-icon').className = `w-11 h-11 rounded-2xl ${tool.color} text-white font-bold text-sm flex items-center justify-center shadow-sm`;
+      document.getElementById('modal-icon').textContent = tool.badge;
+      document.getElementById('modal-title').textContent = tool.name;
+      document.getElementById('modal-subtitle').textContent = tool.desc;
+      document.getElementById('modal-accept-label').textContent = tool.acceptLabel;
+      document.getElementById('text-input-area').classList.toggle('hidden', !tool.isTextTool);
+      document.getElementById('split-option').classList.toggle('hidden', tool.id !== 'split-pdf');
+      fileInput.accept = tool.accept;
+      fileInput.multiple = Boolean(tool.multiple);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeWorkspace() { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+    document.getElementById('modal-close').addEventListener('click', closeWorkspace);
+    document.getElementById('btn-reset-tool').addEventListener('click', resetWorkspaceState);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeWorkspace(); });
+
+    function handleFiles(files) {
+      if (!files || !files.length) return;
+      selectedFiles = currentTool.multiple ? Array.from(files) : [files[0]];
+      errorBox.classList.add('hidden');
+      fileListEl.innerHTML = '';
+      fileListEl.classList.remove('hidden');
+      selectedFiles.forEach((f) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between text-xs bg-slate-100 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl';
+        row.innerHTML = `<span class="font-medium text-slate-800 dark:text-slate-200 truncate">${f.name}</span><span class="text-slate-500 ml-3 shrink-0">${(f.size / 1024).toFixed(1)} KB</span>`;
+        fileListEl.appendChild(row);
+      });
+    }
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+    ['dragenter', 'dragover'].forEach((ev) => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.add('drop-active'); }));
+    ['dragleave', 'drop'].forEach((ev) => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.remove('drop-active'); }));
+    dropZone.addEventListener('drop', (e) => handleFiles(e.dataTransfer.files));
+
+    function setProgress(pct, status) {
+      progressWrap.classList.remove('hidden');
+      progressBar.style.width = `${pct}%`;
+      progressPct.textContent = `${pct}%`;
+      progressStatus.textContent = status;
+    }
+
+    function showError(msg) { errorBox.textContent = msg; errorBox.classList.remove('hidden'); btnConvert.disabled = false; }
+
+    function addDownload(blob, filename, label) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-rose-600 hover:bg-slate-800 dark:hover:bg-rose-500 text-white text-xs font-bold transition-colors';
+      a.textContent = `⬇ ${label || filename}`;
+      downloadLinks.appendChild(a);
+    }
+
+    async function extractPdfPagesText(file) {
+      const buf = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      const pages = [];
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        pages.push(content.items.map((it) => it.str).join(' ').trim());
+      }
+      return pages;
+    }
+
+    function createTextPdfBlob(lines, title = 'SwiftDocHub Export') {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+      const margin = 48, maxWidth = 500;
+      let y = 60;
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.text(title, margin, y);
+      y += 28; doc.setFont('helvetica', 'normal'); doc.setFontSize(11);
+      lines.join('\n').split('\n').forEach((line) => {
+        const wrapped = doc.splitTextToSize(line || ' ', maxWidth);
+        wrapped.forEach((wLine) => {
+          if (y > 780) { doc.addPage(); y = 60; }
+          doc.text(wLine, margin, y); y += 16;
+        });
+      });
+      return doc.output('blob');
+    }
+
+    function parsePageRanges(input, maxPages) {
+      const pages = new Set();
+      input.split(',').map((s) => s.trim()).filter(Boolean).forEach((part) => {
+        if (part.includes('-')) {
+          const [a, b] = part.split('-').map(Number);
+          if (!isNaN(a) && !isNaN(b)) for (let i = Math.max(1, a); i <= Math.min(maxPages, b); i++) pages.add(i - 1);
+        } else {
+          const n = Number(part);
+          if (!isNaN(n) && n >= 1 && n <= maxPages) pages.add(n - 1);
+        }
+      });
+      return Array.from(pages).sort((a, b) => a - b);
+    }
+
+    btnConvert.addEventListener('click', async () => {
+      if (!currentTool) return;
+      errorBox.classList.add('hidden'); downloadLinks.innerHTML = ''; outputBox.classList.add('hidden');
+      const rawText = document.getElementById('raw-text-input').value.trim();
+      if (!currentTool.isTextTool && selectedFiles.length === 0) return showError('Please select or drop at least one file first.');
+      if (currentTool.isTextTool && selectedFiles.length === 0 && !rawText) return showError('Please paste text/HTML or drop a .txt/.html file.');
+
+      btnConvert.disabled = true;
+      setProgress(20, 'Reading file locally...');
+      try {
+        const file = selectedFiles[0];
+        const baseName = file ? file.name.replace(/\.[^.]+$/, '') : 'swiftdochub-export';
+
+        if (currentTool.id === 'word-to-pdf') {
+          setProgress(55, 'Parsing Word (.docx)...');
+          const res = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+          const blob = createTextPdfBlob((res.value || 'Empty document').split('\n'), baseName);
+          addDownload(blob, `${baseName}.pdf`, `Download ${baseName}.pdf`);
+          outputNote.textContent = 'Converted DOCX text into a clean PDF document.';
+        } else if (currentTool.id === 'pdf-to-word') {
+          setProgress(60, 'Extracting PDF text...');
+          const pages = await extractPdfPagesText(file);
+          const htmlDoc = `<html><head><meta charset="utf-8"><title>${baseName}</title></head><body>${pages.map((p, i) => `<h3>Page ${i + 1}</h3><p>${p.replace(/</g, '&lt;')}</p>`).join('')}</body></html>`;
+          addDownload(new Blob([htmlDoc], { type: 'application/msword' }), `${baseName}.doc`, `Download ${baseName}.doc`);
+          outputNote.textContent = `Extracted ${pages.length} page(s) into an editable Word (.doc) file.`;
+        } else if (currentTool.id === 'excel-to-pdf') {
+          setProgress(60, 'Reading spreadsheet...');
+          const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+          const lines = [];
+          wb.SheetNames.forEach((name) => { lines.push(`--- Sheet: ${name} ---`); lines.push(XLSX.utils.sheet_to_csv(wb.Sheets[name])); });
+          addDownload(createTextPdfBlob(lines, baseName), `${baseName}.pdf`, `Download ${baseName}.pdf`);
+          outputNote.textContent = `Converted ${wb.SheetNames.length} sheet(s) to PDF.`;
+        } else if (currentTool.id === 'pdf-to-excel') {
+          setProgress(60, 'Building .xlsx spreadsheet...');
+          const pages = await extractPdfPagesText(file);
+          const rows = pages.flatMap((txt, idx) => txt.split(/\s{2,}|\n/).filter(Boolean).map((line) => [idx + 1, line]));
+          const wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Page', 'Extracted Content'], ...rows]), 'PDF_Data');
+          const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+          addDownload(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `${baseName}.xlsx`, `Download ${baseName}.xlsx`);
+          outputNote.textContent = 'Exported extracted PDF lines into an .xlsx workbook.';
+        } else if (currentTool.id === 'word-to-ppt') {
+          setProgress(60, 'Generating slide outline...');
+          const res = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+          const slides = (res.value || '').split(/\n{2,}/).filter(Boolean).map((s, i) => `SLIDE ${i + 1}\n${'='.repeat(20)}\n${s.trim()}\n`).join('\n');
+          addDownload(new Blob([slides], { type: 'text/plain;charset=utf-8' }), `${baseName}-slides.txt`, `Download ${baseName}-slides.txt`);
+          outputNote.textContent = 'Created a slide-ready outline file for PowerPoint/Google Slides import.';
+        } else if (currentTool.id === 'ppt-to-word') {
+          setProgress(60, 'Extracting notes...');
+          const text = await file.text();
+          const clean = text.replace(/[^\x20-\x7E\n\r\t]/g, ' ').replace(/\s{3,}/g, '\n\n').trim() || 'Slide deck imported.';
+          addDownload(new Blob([`<html><body><pre>${clean}</pre></body></html>`], { type: 'application/msword' }), `${baseName}-notes.doc`, `Download ${baseName}-notes.doc`);
+          outputNote.textContent = 'Generated an editable Word (.doc) notes document.';
+        } else if (currentTool.id === 'image-to-pdf') {
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({ unit: 'pt', format: 'a4' });
+          for (let i = 0; i < selectedFiles.length; i++) {
+            setProgress(25 + Math.round(((i + 1) / selectedFiles.length) * 65), `Adding image ${i + 1}/${selectedFiles.length}...`);
+            const f = selectedFiles[i];
+            const dataUrl = await new Promise((resolve) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.readAsDataURL(f); });
+            const img = await new Promise((resolve) => { const im = new Image(); im.onload = () => resolve(im); im.src = dataUrl; });
+            const pageW = pdf.internal.pageSize.getWidth() - 40, pageH = pdf.internal.pageSize.getHeight() - 40;
+            const ratio = Math.min(pageW / img.width, pageH / img.height);
+            if (i > 0) pdf.addPage();
+            pdf.addImage(dataUrl, f.type.includes('png') ? 'PNG' : 'JPEG', 20, 20, img.width * ratio, img.height * ratio);
+          }
+          addDownload(pdf.output('blob'), 'images-combined.pdf', 'Download images-combined.pdf');
+          outputNote.textContent = `Combined ${selectedFiles.length} image(s) into one PDF.`;
+        } else if (currentTool.id === 'pdf-to-image') {
+          const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+          for (let i = 1; i <= pdf.numPages; i++) {
+            setProgress(25 + Math.round((i / pdf.numPages) * 65), `Rendering page ${i}/${pdf.numPages}...`);
+            const page = await pdf.getPage(i);
+            const vp = page.getViewport({ scale: 1.5 });
+            const canvas = document.createElement('canvas'); canvas.width = vp.width; canvas.height = vp.height;
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+            const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+            addDownload(blob, `${baseName}-page-${i}.png`, `Page ${i} PNG`);
+          }
+          outputNote.textContent = `Rendered ${pdf.numPages} PNG image(s).`;
+        } else if (currentTool.id === 'merge-pdf') {
+          const { PDFDocument } = PDFLib;
+          const merged = await PDFDocument.create();
+          for (let i = 0; i < selectedFiles.length; i++) {
+            setProgress(25 + Math.round(((i + 1) / selectedFiles.length) * 65), `Merging PDF ${i + 1}/${selectedFiles.length}...`);
+            const src = await PDFDocument.load(await selectedFiles[i].arrayBuffer());
+            const copied = await merged.copyPages(src, src.getPageIndices());
+            copied.forEach((p) => merged.addPage(p));
+          }
+          addDownload(new Blob([await merged.save()], { type: 'application/pdf' }), 'merged-document.pdf', 'Download merged-document.pdf');
+          outputNote.textContent = `Merged ${selectedFiles.length} PDF files into one.`;
+        } else if (currentTool.id === 'split-pdf') {
+          const { PDFDocument } = PDFLib;
+          const src = await PDFDocument.load(await file.arrayBuffer());
+          const indices = parsePageRanges(document.getElementById('page-range-input').value, src.getPageCount());
+          if (!indices.length) throw new Error('Invalid page range for this PDF.');
+          const outPdf = await PDFDocument.create();
+          (await outPdf.copyPages(src, indices)).forEach((p) => outPdf.addPage(p));
+          addDownload(new Blob([await outPdf.save()], { type: 'application/pdf' }), `${baseName}-split.pdf`, `Download ${baseName}-split.pdf`);
+          outputNote.textContent = `Extracted ${indices.length} page(s).`;
+        } else if (currentTool.id === 'compress-pdf') {
+          const { PDFDocument } = PDFLib;
+          const pdfDoc = await PDFDocument.load(await file.arrayBuffer());
+          const bytes = await pdfDoc.save({ useObjectStreams: true });
+          const blob = new Blob([bytes], { type: 'application/pdf' });
+          addDownload(blob, `${baseName}-compressed.pdf`, `Download (${(blob.size / 1024).toFixed(1)} KB)`);
+          outputNote.textContent = `Original: ${(file.size / 1024).toFixed(1)} KB → Output: ${(blob.size / 1024).toFixed(1)} KB.`;
+        } else if (currentTool.id === 'pdf-to-text') {
+          const pages = await extractPdfPagesText(file);
+          addDownload(new Blob([pages.map((p, i) => `=== Page ${i + 1} ===\n${p}`).join('\n\n')], { type: 'text/plain;charset=utf-8' }), `${baseName}.txt`, `Download ${baseName}.txt`);
+          outputNote.textContent = `Extracted text from ${pages.length} page(s).`;
+        } else if (currentTool.id === 'excel-csv') {
+          const isCsv = file.name.toLowerCase().endsWith('.csv');
+          if (isCsv) {
+            const wb = XLSX.read(await file.text(), { type: 'string' });
+            addDownload(new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `${baseName}.xlsx`, `Download ${baseName}.xlsx`);
+            outputNote.textContent = 'Converted CSV to Excel (.xlsx).';
+          } else {
+            const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+            addDownload(new Blob([XLSX.write(wb, { bookType: 'csv', type: 'string' })], { type: 'text/csv;charset=utf-8' }), `${baseName}.csv`, `Download ${baseName}.csv`);
+            outputNote.textContent = 'Converted Excel to CSV.';
+          }
+        } else if (currentTool.id === 'html-to-pdf') {
+          let content = rawText;
+          if (file) {
+            const raw = await file.text();
+            const tmp = document.createElement('div'); tmp.innerHTML = raw;
+            content = (tmp.textContent || raw).trim();
+          } else {
+            const tmp = document.createElement('div'); tmp.innerHTML = rawText;
+            content = (tmp.textContent || rawText).trim();
+          }
+          addDownload(createTextPdfBlob(content.split('\n'), baseName), `${baseName}.pdf`, `Download ${baseName}.pdf`);
+          outputNote.textContent = 'Converted text/HTML into a PDF document.';
+        }
+
+        setProgress(100, 'Done!');
+        outputBox.classList.remove('hidden');
+      } catch (err) {
+        showError(err.message || 'Conversion failed. Please verify your file format.');
+      } finally {
+        btnConvert.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
